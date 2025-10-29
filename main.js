@@ -1,38 +1,60 @@
-// Selección de elementos
 const textoInput = document.getElementById("texto");
 const palabraInput = document.getElementById("palabra");
 const btnBuscar = document.getElementById("btnBuscar");
+const btnReemplazar = document.getElementById("btnReemplazar");
+const reemplazo = document.getElementById("reemplazo");
 const resultado = document.getElementById("resultado");
-const textoResaltado = document.getElementById("textoResaltado");
+const resaltado = document.getElementById("resaltado");
+const modificado = document.getElementById("modificado");
 
-// Función para buscar y resaltar la palabra
+// Función para buscar 
 const buscarPalabra = () => {
     const texto = textoInput.value;
     const palabra = palabraInput.value.trim();
 
     if (!palabra) {
-        alert("Por favor ingresa una palabra a buscar.");
+        alert("Por favor ingresa una palabra, letra o carácter a buscar");
         return;
     }
 
-    // Expresión regular para buscar la palabra sin importar mayúsculas/minúsculas
-    const regex = new RegExp(`\\b(${palabra})\\b`, "gi");
-
-    // Contar coincidencias
+    // Crea una expresión regular que busca las coincidencias
+    const regex = new RegExp(palabra, "gi");
     const matches = texto.match(regex);
     const cantidad = matches ? matches.length : 0;
-
     resultado.textContent = `La palabra "${palabra}" aparece ${cantidad} veces.`;
 
-    // Resaltar palabras en el texto
-    const textoConResaltado = texto.replace(regex, '<span class="highlight">$1</span>');
-    textoResaltado.innerHTML = textoConResaltado;
+    // Resalta las coincidencias 
+    const textoConResaltado = texto.replace(regex, match => `<span class="highlight">${match}</span>`);
+    resaltado.innerHTML = textoConResaltado;
+    modificado.textContent = "";
 };
 
-// Evento click
-btnBuscar.addEventListener("click", buscarPalabra);
+// Función para reemplazar 
+    const reemplazarPalabra = () => {
+    const texto = textoInput.value;
+    const palabra = palabraInput.value.trim();
+    const nuevoTexto = reemplazo.value;
 
-// También se puede buscar al presionar Enter en el input de palabra
+    if (!palabra) {
+        alert("Primero ingresa la palabra a buscar");
+        return;
+    }
+
+    if (!nuevoTexto) {
+        alert("Escribe la palabra de reemplazo");
+        return;
+    }
+    const regex = new RegExp(palabra, "gi");
+    const textoModificado = texto.replace(regex, nuevoTexto);
+    modificado.innerHTML = textoModificado.replace(
+        new RegExp(nuevoTexto, "gi"),
+        match => `<span class="highlight">${match}</span>`
+    );
+
+    resultado.textContent = `Se reemplazo "${palabra}" por "${nuevoTexto}".`;
+};
+btnBuscar.addEventListener("click", buscarPalabra);
+btnReemplazar.addEventListener("click", reemplazarPalabra);
 palabraInput.addEventListener("keypress", (e) => {
     if (e.key === "Enter") buscarPalabra();
 });

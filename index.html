@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Contador de Palabras</title>
+<title>Buscador de Palabras</title>
 <style>
     body {
         font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
@@ -61,19 +61,23 @@
         margin-top: 10px;
         font-weight: bold;
         text-align: center;
-        color: #007BFF;
+        color: #e52fd6;
     }
 </style>
 </head>
 <body>
 
 <div class="container">
-    <h2>Contador y resaltador de palabras</h2>
+    <h2>Buscador de palabras</h2>
     <textarea id="texto" placeholder="Ingresa aquí tu texto..."></textarea>
     <input type="text" id="palabra" placeholder="Palabra a buscar">
     <button id="btnBuscar">Buscar</button>
     <h3 id="resultado"></h3>
-    <div id="textoResaltado"></div>
+    <div id="resaltado"></div>
+    <input type="text" id="reemplazo" placeholder="Escribe la nueva palabra  ">
+    <h4 id="reemplazo"></h4>
+    <div id="modificado"></div>
+    <button id="btnReemplazar">Reemplazar</button>
 </div>
 
 <script src="main.js"></script>
